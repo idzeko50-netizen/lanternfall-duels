@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duels — a three-lane card duel</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sky" aria-hidden="true"></div>
+
+  <header id="enemy-bar" class="hero-bar enemy">
+    <div class="portrait foe-portrait" aria-hidden="true"><span class="portrait-glyph">&#9650;</span></div>
+    <div class="hero-meta">
+      <div class="hero-name">Vesper, Keeper of the Dusk <span id="enemy-life" class="life-pill">20</span></div>
+      <div class="life-track"><div id="enemy-life-fill" class="life-fill foe"></div></div>
+      <div id="intent" class="intent">Vesper is studying the lanes&hellip;</div>
+    </div>
+    <div id="enemy-hand" class="enemy-hand" aria-label="Opponent hand"></div>
+    <div class="pile-counts" id="enemy-piles">Deck 19 &middot; Discard 0</div>
+  </header>
+
+  <main id="table">
+    <section id="lanes" aria-label="Three duel lanes"></section>
+    <aside id="side">
+      <div id="turn-banner">Turn 1 &mdash; your move</div>
+      <div id="combo-meter" class="combo-off">Combo &mdash; chain one suit</div>
+      <div id="log" aria-live="polite"></div>
+      <button id="end-turn" type="button">End Turn <span class="key-hint">Space</span></button>
+      <div class="side-buttons">
+        <button id="help-btn" type="button">? Help</button>
+        <button id="mute-btn" type="button">Sound on (M)</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="player-bar" class="hero-bar player">
+    <div class="portrait hero-portrait" aria-hidden="true"><span class="portrait-glyph">&#10022;</span></div>
+    <div class="hero-meta">
+      <div class="hero-name">You, Lanternbearer <span id="player-life" class="life-pill">20</span></div>
+      <div class="life-track"><div id="player-life-fill" class="life-fill hero"></div></div>
+      <div id="energy" class="energy" aria-label="Energy"></div>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div class="pile-counts" id="player-piles">Deck 19 &middot; Discard 0</div>
+  </footer>
+
+  <div id="fx" aria-hidden="true"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h1>Lanternfall<br>Duels</h1>
+      <p class="tagline">Three lanes. Four suits. One dusk to outshine Vesper.</p>
+      <div class="howto">
+        <p><strong>Play</strong> cards into the three lanes (click a card, then a lane &mdash; or keys 1&ndash;5 then Q/W/E).</p>
+        <p><strong>Chain</strong> one suit in a turn: Ember &#9650;, Tide &#9679;, Thorn &#10087;, Star &#10022;. Same-suit plays build Combo for bonus attack.</p>
+        <p><strong>Clash:</strong> End Turn and every lane fights. Empty lanes strike the hero. First hero to 0 life falls.</p>
+        <p><strong>Read Vesper:</strong> her intent is telegraphed at the top &mdash; guard the lane she names, or punish the one she leaves.</p>
+      </div>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" data-diff="calm">Calm</button>
+        <button type="button" data-diff="standard" class="chosen">Standard</button>
+        <button type="button" data-diff="fierce">Fierce</button>
+      </div>
+      <button id="start-btn" type="button">Start Duel <span class="key-hint">Enter</span></button>
+      <p class="fineprint">Keyboard + mouse &middot; M mute &middot; ? help &middot; no two dusks shuffle alike</p>
+    </div>
+    <div class="title-fan" aria-hidden="true" id="title-fan"></div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="title-card help-card">
+      <h2>How the duel works</h2>
+      <div class="howto">
+        <p><strong>Energy</strong> refills each turn and grows by 1, up to 6. You draw a card each turn; an empty deck means fatigue damage.</p>
+        <p><strong>Abilities:</strong> Shield absorbs damage &middot; Burn ticks at turn start &middot; Draw / Heal / Guard (hero damage hits the guard first) &middot; Surge grows in a combo &middot; Echo repeats your last ability, weaker.</p>
+        <p><strong>Combo:</strong> the 2nd card of a suit this turn gains +1 attack, the 3rd +2. Mixing suits resets the chain.</p>
+        <p><strong>Keys:</strong> 1&ndash;5 select a card, Q/W/E choose a lane, Space ends the turn, M mutes, ? toggles this help, Esc closes it.</p>
+      </div>
+      <button id="help-close" type="button">Back to the table</button>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <h2 id="end-title">Victory</h2>
+      <p id="end-line" class="tagline"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="rematch-btn" type="button">Rematch <span class="key-hint">Enter</span></button>
+      <button id="title-btn" type="button" class="ghost-btn">Title screen</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
